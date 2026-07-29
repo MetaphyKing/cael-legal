@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaelSuite Mobile — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem;
+    color: #1a1033; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #ede9fe; background: #14101f; }
+    code, pre { background: #201a33 !important; }
+    th { background: #201a33 !important; }
+  }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; letter-spacing: -.01em; }
+  .sub { color: #6b6486; margin-top: 0; }
+  h2 { margin-top: 2.5rem; font-size: 1.25rem; border-bottom: 1px solid #a78bfa44; padding-bottom: .3rem; }
+  h3 { margin-top: 1.75rem; font-size: 1.05rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid #a78bfa44; padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  th { background: #f5f3ff; }
+  code, pre { background: #f5f3ff; border-radius: 4px; }
+  code { padding: .1rem .35rem; font-size: .9em; }
+  pre { padding: .85rem 1rem; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+  .lede { border-left: 3px solid #a78bfa; padding-left: 1rem; margin: 1.5rem 0; }
+  footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid #a78bfa44; color: #6b6486; font-size: .9rem; }
+  a { color: #7c3aed; }
+  @media (prefers-color-scheme: dark) { a { color: #a78bfa; } .sub, footer { color: #9d94bd; } }
+</style>
+</head>
+<body>
+
+<h1>CaelSuite Mobile — Privacy Policy</h1>
+<p class="sub"><strong>Effective:</strong> 28 July 2026 &middot; <strong>Publisher:</strong> Metaphy LLC &middot; <strong>Package:</strong> <code>llc.metaphy.caelsuite.mobile</code></p>
+
+<div class="lede">
+<p>This document describes what the software actually does. Every claim below was verified against
+the application source before it was written &mdash; the permission list from the Android manifest,
+the storage paths from the credential vault, and the absence of analytics by search across the
+codebase. <strong>If the code and this document ever disagree, the code is correct and this document
+is a bug.</strong></p>
+</div>
+
+<h2>The short version</h2>
+<p>CaelSuite Mobile has <strong>no accounts, no analytics, no telemetry, no crash reporting, no
+advertising, and no third-party tracking SDKs.</strong> Metaphy LLC does not collect, receive, store,
+or sell any of your data. There is no server of ours for your data to go to.</p>
+<p>The app requests exactly <strong>one Android permission: <code>INTERNET</code></strong> &mdash; and
+only so it can reach the AI provider <em>you</em> choose and configure.</p>
+
+<h2>What the app stores, and where</h2>
+<p>Everything the app keeps lives <strong>on your device</strong>. Nothing is uploaded to us.</p>
+<table>
+  <tr><th>What</th><th>Where</th><th>Notes</th></tr>
+  <tr><td>Conversations and app settings</td><td>Device storage (app sandbox)</td><td>Never transmitted to Metaphy LLC</td></tr>
+  <tr><td>API keys you enter</td><td>A separate on-device credential store</td><td>Held apart from general app state</td></tr>
+  <tr><td>Files you explicitly open</td><td>Only what you choose, via the system file picker</td><td>The app does not scan or index your storage</td></tr>
+</table>
+<p><strong>A deliberate design point worth naming:</strong> API keys are stored in a separate
+credential vault and are explicitly excluded from the general saved-state data. A settings export or
+state dump does not carry your keys.</p>
+
+<h2>What leaves your device, and to whom</h2>
+<p>This is the part that matters, so it is stated plainly.</p>
+<p><strong>CaelSuite Mobile is &ldquo;bring your own key&rdquo; (BYOK).</strong> You supply credentials
+for an AI provider, and the app talks to <strong>that provider directly</strong>. Your prompts,
+conversation content, and any file content you attach are sent to whichever provider you have
+configured &mdash; for example Anthropic, OpenAI, or Google Gemini &mdash; <strong>at the moment you
+send a message, and not before.</strong></p>
+<p>Three consequences you should understand:</p>
+<ol>
+  <li><strong>Metaphy LLC is not in that path.</strong> Your conversations do not pass through, and
+  are not visible to, any server we operate. We could not read them if we wanted to.</li>
+  <li><strong>Your chosen provider&rsquo;s privacy policy governs what they do with it.</strong> We
+  cannot make promises on their behalf. If you care how your prompts are retained or used for
+  training, read the policy of the provider whose key you entered.</li>
+  <li><strong>You can run with no external egress at all.</strong> The app supports a local model
+  endpoint on your own machine. Configured that way, conversation content never leaves your device
+  or your own network.</li>
+</ol>
+<p>Transport to cloud providers is over <strong>HTTPS</strong>.</p>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>We do not collect analytics or usage statistics. <em>(Verified: no analytics, telemetry,
+  Firebase, Crashlytics, Sentry, Segment, Mixpanel, Amplitude, PostHog or Bugsnag anywhere in the
+  app.)</em></li>
+  <li>We do not use advertising or ad identifiers.</li>
+  <li>We do not require an account, an email address, or a sign-up.</li>
+  <li>We do not request location, camera, microphone, contacts, or your call/SMS history &mdash;
+  <strong>the app declares no such permissions and therefore cannot access them.</strong></li>
+  <li>We do not sell or share personal information. There is nothing for us to sell.</li>
+</ul>
+
+<h2>Children</h2>
+<p>CaelSuite Mobile is not directed to children under 13. We do not knowingly collect information
+from anyone, of any age.</p>
+
+<h2>Your control and your choices</h2>
+<ul>
+  <li><strong>Delete everything:</strong> uninstalling the app removes its local storage, including
+  saved keys.</li>
+  <li><strong>Remove credentials without uninstalling:</strong> clear them in the app&rsquo;s
+  settings.</li>
+  <li><strong>Avoid third parties entirely:</strong> configure a local model endpoint.</li>
+  <li><strong>Provider-side data:</strong> requests to delete conversation history held by an AI
+  provider must go to that provider &mdash; we have no copy to delete.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>Material changes will be reflected here with a new effective date. Because the app collects
+nothing, the most likely change is a new provider integration &mdash; which would extend the
+&ldquo;what leaves your device&rdquo; section above, and nothing else.</p>
+
+<h2>Contact</h2>
+<p><strong>Metaphy LLC</strong> &mdash; <a href="mailto:logan@metaphysicsandcomputing.com">logan@metaphysicsandcomputing.com</a></p>
+
+<h2>Verification note</h2>
+<p>The claims above were checked against the repository, not written from intent:</p>
+<pre>AndroidManifest.xml        exactly one &lt;uses-permission&gt;: android.permission.INTERNET
+analytics/telemetry sweep  zero matches across the application source
+key storage                separate on-device credential vault
+key exclusion              credentials are omitted from the general saved-state blob
+local-only option          a local model endpoint is supported, producing no external egress</pre>
+<p><strong>If a future change adds an SDK, a permission, or a Metaphy-operated endpoint, this
+document must change in the same release.</strong> A privacy policy that drifts from the code is
+worse than none, because it is a confident false statement rather than an absent one.</p>
+
+<footer>
+Metaphy LLC &middot; Published from
+<a href="https://github.com/MetaphyKing/cael-legal">MetaphyKing/cael-legal</a> &middot;
+Last updated 28 July 2026
+</footer>
+
+</body>
+</html>
